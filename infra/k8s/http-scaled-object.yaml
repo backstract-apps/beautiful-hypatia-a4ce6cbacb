@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: beautiful-hypatia-a4ce6cbacb-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-799c6b-coll-39d60466a0c8473d981933e97d979467/ # e.g. /infallible-naveen-... beautiful-hypatia-a4ce6cbacb/
+  scaleTargetRef:
+    name: beautiful-hypatia-a4ce6cbacb-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: beautiful-hypatia-a4ce6cbacb-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
